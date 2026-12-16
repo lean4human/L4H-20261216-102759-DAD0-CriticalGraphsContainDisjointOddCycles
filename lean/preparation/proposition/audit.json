@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The k = 2 instance is the explicit five-chromatic question. At k = 1 the only 2-critical graph is K₂ and threshold 2 suffices vacuously.",
+      "clause": "parameter-and-threshold",
+      "conclusion": "Proving the existential statement answers the threshold question affirmatively, and negating it rules out a uniform threshold for at least one k.",
+      "definitions": "The order of a finite graph is its vertex count n, and the threshold is a nonnegative integer.",
+      "dependencies": "The proposed witness n₀ = 3k−1 is justified by Brown–Jung’s bound after the clique exclusion from criticality.",
+      "hypotheses": "The gate 2 ≤ k fixes the nontrivial range, and n₀ < n matches the source phrase “more than”.",
+      "nonvacuity": "For each k ≥ 2, joining K_{3k−4} to odd cycles of increasing length produces critical graphs of the required chromatic number and unbounded order.",
+      "quantifiers": "For each natural k with 2 ≤ k, one n₀ must work simultaneously for every permitted order and graph.",
+      "scope_and_credit": "Erdős, printed p. 361, Problem 2, first paragraph, asks the general threshold question and highlights the five-chromatic instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If n = 0, the strict order bound already fails. If 0 < n < 3k−1, the exact chromatic number cannot hold.",
+      "clause": "finite-simple-graphs",
+      "conclusion": "Relabeling a graph carries an odd-cycle packing to one in the original graph and preserves all vertex intersections.",
+      "definitions": "Fin n has n vertices, and SimpleGraph encodes a symmetric irreflexive adjacency relation on those vertices.",
+      "dependencies": "The domain uses Mathlib’s SimpleGraph and the natural-number finite index type Fin.",
+      "hypotheses": "Any finite simple graph can be relabeled by a bijection from its vertices to Fin n, preserving criticality and the order bound.",
+      "nonvacuity": "The universal quantifier includes finite simple graphs of arbitrarily large order, including the critical join examples.",
+      "quantifiers": "After the threshold is chosen, the declaration quantifies over every finite order n and every graph on Fin n.",
+      "scope_and_credit": "The original finite order threshold is represented by a single isomorphism class of vertex sets for each order, with all adjacency relations quantified.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order r the complete graph is critical and has too few vertices for k odd cycles. The strict cutoff at r excludes it.",
+      "clause": "chromatic-criticality",
+      "conclusion": "With n > r, an r-clique would violate the criticality premise, so the clique number is strictly less than the chromatic number.",
+      "definitions": "The exact equality fixes the color count in ℕ∞. The graph H.coe has the vertices and edges of the selected subgraph.",
+      "dependencies": "Mathlib’s Subgraph, its top element and the coerced subgraph’s chromaticNumber express the proper-subgraph convention.",
+      "hypotheses": "The exact value r = 3k−1 and the strict chromatic drop under every proper subgraph give the r-critical hypothesis.",
+      "nonvacuity": "K_{r−3} joined to an odd cycle of length at least five has chromatic number r and remains critical under vertex or edge deletion.",
+      "quantifiers": "The subgraph condition applies to every G.Subgraph strictly below the whole graph, for each graph of the specified order.",
+      "scope_and_credit": "The Kostochka–Yancey citation documents criticality via all proper subgraphs. Brown–Jung use the derived clique inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A triangle has the minimum possible odd cycle length. The zero-length closed walk cannot satisfy the cycle and parity requirements.",
+      "clause": "odd-simple-cycles",
+      "conclusion": "A choice of a starting vertex and orientation turns each graph-theoretic odd cycle into a walk of the specified Lean type.",
+      "definitions": "Walk uses the graph’s adjacency relation, IsCycle imposes the simple-cycle property, and Odd on length imposes odd edge count.",
+      "dependencies": "The statement relies on Mathlib’s Walk, IsCycle and length, along with the natural-number Odd predicate.",
+      "hypotheses": "The ambient graph is simple, and both simplicity and parity are required for every closed walk in the packing.",
+      "nonvacuity": "In the 5-critical example given by joining K₂ to a 5-cycle, each clique vertex forms a triangle with a separate edge of the 5-cycle.",
+      "quantifiers": "The existential family associates one based closed walk with each index i, and every chosen walk satisfies the two predicates.",
+      "scope_and_credit": "Brown and Jung identify their independent odd circuits as vertex-disjoint in the abstract. Their cycle count gives the required simple odd cycles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The k = 2 conclusion requires two odd cycles with no common vertex, including their starting vertices.",
+      "clause": "vertex-disjoint-packing",
+      "conclusion": "Each witness gives k pairwise vertex-disjoint odd cycles. Any packing of at least k supplies a family indexed by Fin k.",
+      "definitions": "A walk’s support gives its visited vertices. Membership in the set formed from that support ignores the repeated closing vertex.",
+      "dependencies": "Pairwise, Walk.support and Disjoint express the packing directly. Brown–Jung’s c(G) counts packings with the same vertex criterion.",
+      "hypotheses": "The disjointness predicate uses the vertex sets of the same walks that satisfy IsCycle and Odd.",
+      "nonvacuity": "The k cycles require at least 3k distinct vertices because each cycle uses at least three and the supports are pairwise disjoint.",
+      "quantifiers": "Fin k gives exactly k selected cycles, and Pairwise requires disjoint supports for every pair of distinct indices.",
+      "scope_and_credit": "Problem 2 calls the circuits “vertex independent”. The later Tihany paragraphs impose chromatic lower bounds on a bipartition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "68fd13da84ef77ddc47aab139d46f4ce7b146a409a03e5a9c39b8dcd9de3c1de",
+  "repository": "lean4human/L4H-20261216-102759-DAD0-CriticalGraphsContainDisjointOddCycles",
+  "reviewer_operation": "site-review-EXxD5D7E42v7XkmoSNZhx-JMqY6n_rn8l9HgBHIYXbw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed scan of Erdős, printed p. 361, Problem 2, asks for a threshold with strictly more than $n_0(k)$ vertices and uses “odd vertex independent circuits”. The bilingual manuscript and Target.lean express the full yes-or-no threshold question, including the five-chromatic instance. The subsequent Tihany question asks for two vertex classes inducing subgraphs with specified chromatic lower bounds $a,b>1$ and $a+b=\\chi(G)+1$ when $\\chi(G)>t(G)$. The target stops at the threshold question. In Theorem 1 (1969, p. 129, proof in §3.2, pp. 131–132), Brown and Jung take $t(G)$ equal to the clique number and $c(G)$ equal to the maximum number of pairwise vertex-disjoint odd circuits. For $\\chi(G)>t(G)$ and $\\chi(G)>4$, they prove $c(G)\\ge\\left\\lfloor(\\chi(G)+2)/3\\right\\rfloor$. Set $n_0(k)=3k-1$. A clique of order $3k-1$ would be a proper subgraph with the same chromatic number, since $|V(G)|>3k-1$. Criticality rules it out. Then $\\chi(G)=3k-1\\ge5$ and $\\left\\lfloor(3k+1)/3\\right\\rfloor=k$. This gives the required packing for every $k\\ge2$. The complete graph $K_{3k-1}$ is critical and has fewer than $3k$ vertices, so every smaller threshold fails. Lemma 2.6 (p. 130) gives the five-chromatic case directly under $t(G)<5$. The original publication frames the threshold as a question. The saved source tag research-paper, form tag open-question and open-question target registration agree with that presentation. The Brown–Jung reference carries written-proof, while the Problem 628 index is background. The saved revision, fixed target digest and byte-identical request statement were checked against the supplied files. All 22 formula occurrences in the frozen bilingual statements and assumptions rendered in KaTeX 0.19.1, and the saved administration and original request fields matched. The Problem 628 index request timed out. Its saved citation was checked as background in the administration record and original request. The scope comparison and solution coverage are established from the original scan and Brown and Jung’s paper.",
+  "source_digest": "5f89581d46a32d9c5d4b84bdf220cef301d5ef6531eea92b1f28628da4120955",
+  "target_id": "proposition"
+}
