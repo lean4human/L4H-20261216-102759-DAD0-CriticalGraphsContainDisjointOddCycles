@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $k\\ge 2$, does there exist a threshold $n_0(k)$ such that every $(3k-1)$-chromatic critical graph $G$ with $|V(G)|>n_0(k)$",
+      "id": "parameter-and-threshold",
+      "lean_fragment": "∀ k : ℕ, 2 ≤ k →\n    ∃ n₀ : ℕ, ∀ n : ℕ, n₀ < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All graphs are finite and simple. The threshold $n_0(k)$ is a nonnegative integer.",
+      "id": "finite-simple-graphs",
+      "lean_fragment": "∃ n₀ : ℕ, ∀ n : ℕ, n₀ < n →\n      ∀ G : SimpleGraph (Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An $r$-chromatic critical graph has $\\chi(G)=r$ and every proper subgraph $H\\subsetneq G$ satisfies $\\chi(H)<r$. A proper subgraph may omit vertices or edges.",
+      "id": "chromatic-criticality",
+      "lean_fragment": "G.chromaticNumber = ((3 * k - 1 : ℕ) : ℕ∞) →\n        (∀ H : G.Subgraph, H < ⊤ → H.coe.chromaticNumber < G.chromaticNumber) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each odd cycle is simple and has odd length.",
+      "id": "odd-simple-cycles",
+      "lean_fragment": "(cycle : (i : Fin k) → G.Walk (base i) (base i)),\n          (∀ i, (cycle i).IsCycle ∧ Odd (cycle i).length)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "contains $k$ pairwise vertex-disjoint odd cycles",
+      "id": "vertex-disjoint-packing",
+      "lean_fragment": "Pairwise (fun i j =>\n            Disjoint {v : Fin n | v ∈ (cycle i).support}\n              {v : Fin n | v ∈ (cycle j).support})",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6692efecea8d0c9d630e2fb024ce91c30b75893f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement formalizes the threshold question for finite simple graphs, with criticality over all proper subgraphs and disjointness on the vertex sets of the odd cycles.",
+      "credit": "Paul Erdős posed the question in Problem 2, printed page 361 of Theory of Graphs (1968). Brown and Jung answered it for every parameter in Theorem 1 (1969, page 129 and section 3.2). Lemma 2.6 gives the five-chromatic case. The complete graph shows their threshold is best possible.",
+      "motivation": "Erdős asks whether order alone forces a given number of vertex-disjoint odd cycles in critical graphs with chromatic number one less than triple that number. He singles out five-chromatic critical graphs.",
+      "statement": "For every integer $k\\ge 2$, does there exist a threshold $n_0(k)$ such that every $(3k-1)$-chromatic critical graph $G$ with $|V(G)|>n_0(k)$ contains $k$ pairwise vertex-disjoint odd cycles?",
+      "title": "Erdős’s question on disjoint odd cycles in large chromatically critical graphs"
+    },
+    "zh": {
+      "contribution": "Lean 陈述形式化有限简单图上的阈值问题，用所有真子图表达色临界性，用奇圈的顶点集表达两两不交。",
+      "credit": "Paul Erdős 在《图论》（1968）印刷第 361 页问题 2 提问。Brown 和 Jung 的定理 1（1969 年，第 129 页，证明在第 3.2 节）回答了全部参数，引理 2.6 给出五色情形。完全图表明他们给出的阈值最优。",
+      "motivation": "Erdős 问，当临界图的色数比所求奇圈数量的三倍少一时，顶点数充分大能否保证存在那么多个两两顶点不交的奇圈。他特别提出五色情形。",
+      "statement": "对每个整数 $k\\ge 2$，是否存在阈值 $n_0(k)$，使得每个满足 $|V(G)|>n_0(k)$ 的 $(3k-1)$ 色临界图 $G$ 都含有 $k$ 个两两顶点不交的奇圈？",
+      "title": "Erdős 关于大阶色临界图中顶点不交奇圈的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-102759-DAD0-CriticalGraphsContainDisjointOddCycles",
+  "review_scope": {
+    "boundary_cases": "At k = 2 the exact color count is five. At order 3k−1, the complete graph shows that a smaller cutoff fails. The trivial k = 1 extension has witness 2, since K₂ is the only 2-critical graph.",
+    "correspondence": {
+      "conclusion": "There are k simple odd cycles in G with pairwise disjoint sets of vertices, represented by a family indexed by Fin k.",
+      "correspondence": "Graph relabeling preserves colorings, proper subgraphs and cycle packings. Set membership in the support of a walk identifies the vertices of the cycle.",
+      "definitions": "Finite simple graphs are represented on Fin n. Criticality is the chromatic drop on each proper subgraph. An odd cycle is a simple closed cycle with odd length.",
+      "hypotheses": "For each k ≥ 2, choose one natural threshold before quantifying over n and G. Assume n₀ < n, exact chromatic number 3k−1, and color criticality.",
+      "reviewer": "site-review-EXxD5D7E42v7XkmoSNZhx-JMqY6n_rn8l9HgBHIYXbw",
+      "scope": "The first-paragraph question and its k = 2 instance form this target. The following paragraphs introduce Lovász’s separate chromatic bipartition conjecture for graphs whose chromatic number exceeds their clique number.",
+      "source_statement": "Paul Erdős, Theory of Graphs (1968), printed p. 361, Problem 2, first paragraph. The sentence beginning “Perhaps every” asks for a strict order threshold for (3k−1)-chromatic critical graphs, followed by the five-chromatic instance."
+    },
+    "dependencies": "In Theorem 1 (1969, p. 129, proof in §3.2, pp. 131–132), Brown and Jung take $t(G)$ equal to the clique number and $c(G)$ equal to the maximum number of pairwise vertex-disjoint odd circuits. For $\\chi(G)>t(G)$ and $\\chi(G)>4$, they prove $c(G)\\ge\\left\\lfloor(\\chi(G)+2)/3\\right\\rfloor$. Set $n_0(k)=3k-1$. A clique of order $3k-1$ would be a proper subgraph with the same chromatic number, since $|V(G)|>3k-1$. Criticality rules it out. Then $\\chi(G)=3k-1\\ge5$ and $\\left\\lfloor(3k+1)/3\\right\\rfloor=k$. This gives the required packing for every $k\\ge2$. The complete graph $K_{3k-1}$ is critical and has fewer than $3k$ vertices, so every smaller threshold fails. Lemma 2.6 (p. 130) gives the five-chromatic case directly under $t(G)<5$.",
+    "domains": "The source’s nontrivial integer parameters use k : ℕ with k ≥ 2. Orders and thresholds are natural numbers. The chromatic number of the finite simple graph is compared to the natural value 3k−1 in ℕ∞.",
+    "nonvacuity": "For r = 3k−1, joins of K_{r−3} with odd cycles of length at least five have unbounded order and chromatic number r. Deletion inside a factor allows one fewer color there. Deleting a cross edge allows the two endpoints to share a color while the remaining vertices use disjoint palettes with one fewer color per factor.",
+    "preparer": "site-publication-6692efecea8d0c9d630e2fb024ce91c30b75893f",
+    "reviewer": "site-review-EXxD5D7E42v7XkmoSNZhx-JMqY6n_rn8l9HgBHIYXbw",
+    "source_sha256": "5f89581d46a32d9c5d4b84bdf220cef301d5ef6531eea92b1f28628da4120955",
+    "target_digest": "8337ab7930345d311cb493cc909ccb6ab4cb6c16732fa22e9e2a4f4b95b01367"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Theory of Graphs, Proceedings of the Tihany Colloquium (1968), printed p. 361, Problem 2, first paragraph, general order-threshold question.",
+    "path": "README.md",
+    "prior_credit": "W. G. Brown and H. A. Jung, 1969, Theorem 1 and its proof in Section 3.2, settle the threshold question for every nontrivial parameter. The chromatic number itself is a sharp threshold because the complete graph of that order is critical and has too few vertices. Their Lemma 2.6 gives the five-chromatic case directly.",
+    "revision": "6692efecea8d0c9d630e2fb024ce91c30b75893f",
+    "sha256": "5f89581d46a32d9c5d4b84bdf220cef301d5ef6531eea92b1f28628da4120955"
+  },
+  "source_digest": "5f89581d46a32d9c5d4b84bdf220cef301d5ef6531eea92b1f28628da4120955",
+  "sources": {
+    "README.md": {
+      "sha256": "5f89581d46a32d9c5d4b84bdf220cef301d5ef6531eea92b1f28628da4120955"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 ≤ k →\n    ∃ n₀ : ℕ, ∀ n : ℕ, n₀ < n →\n      ∀ G : SimpleGraph (Fin n),\n        G.chromaticNumber = ((3 * k - 1 : ℕ) : ℕ∞) →\n        (∀ H : G.Subgraph, H < ⊤ → H.coe.chromaticNumber < G.chromaticNumber) →\n        ∃ (base : Fin k → Fin n) (cycle : (i : Fin k) → G.Walk (base i) (base i)),\n          (∀ i, (cycle i).IsCycle ∧ Odd (cycle i).length) ∧\n          Pairwise (fun i j =>\n            Disjoint {v : Fin n | v ∈ (cycle i).support}\n              {v : Fin n | v ∈ (cycle j).support})\n",
+    "state": "preparing",
+    "target_digest": "8337ab7930345d311cb493cc909ccb6ab4cb6c16732fa22e9e2a4f4b95b01367"
+  },
+  "target_id": "proposition"
+}
