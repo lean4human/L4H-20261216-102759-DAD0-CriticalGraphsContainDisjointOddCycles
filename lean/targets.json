@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-102759-DAD0-CriticalGraphsContainDisjointOddCycles",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8337ab7930345d311cb493cc909ccb6ab4cb6c16732fa22e9e2a4f4b95b01367",
+      "source": {
+        "revision": "d439b0e3de9c5c7afca7c074ba90c040ccecdd08",
+        "path": "README.md",
+        "sha256": "e3ef190be9760aff82b7f79a1957ccdbd1d7b789193ff2aea66100fe3af45b33",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Theory of Graphs, Proceedings of the Tihany Colloquium (1968), printed p. 361, Problem 2, first paragraph, general order-threshold question.",
+        "prior_credit": "W. G. Brown and H. A. Jung, 1969, Theorem 1 and its proof in Section 3.2, settle the threshold question for every nontrivial parameter. The chromatic number itself is a sharp threshold because the complete graph of that order is critical and has too few vertices. Their Lemma 2.6 gives the five-chromatic case directly."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 2$, does there exist a threshold $n_0(k)$ such that every $(3k-1)$-chromatic critical graph $G$ with $|V(G)|>n_0(k)$ contains $k$ pairwise vertex-disjoint odd cycles?",
+          "title": "Erdős’s question on disjoint odd cycles in large chromatically critical graphs",
+          "value": "Formalize Erdős’s threshold question and the link between chromatic criticality and packing vertex-disjoint odd cycles. The target covers each parameter in the original question and includes the five-chromatic case."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 2$，是否存在阈值 $n_0(k)$，使得每个满足 $|V(G)|>n_0(k)$ 的 $(3k-1)$ 色临界图 $G$ 都含有 $k$ 个两两顶点不交的奇圈？",
+          "title": "Erdős 关于大阶色临界图中顶点不交奇圈的问题",
+          "value": "形式化 Erdős 的阈值提问，精确表达色临界性与顶点不交奇圈族之间的关系。目标覆盖原问的全部非平凡参数，也包含五色情形。"
+        }
+      }
+    }
+  }
 }
