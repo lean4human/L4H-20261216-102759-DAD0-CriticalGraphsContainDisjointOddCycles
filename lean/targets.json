@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8337ab7930345d311cb493cc909ccb6ab4cb6c16732fa22e9e2a4f4b95b01367",
-      "source": {
-        "revision": "6692efecea8d0c9d630e2fb024ce91c30b75893f",
-        "path": "README.md",
-        "sha256": "5f89581d46a32d9c5d4b84bdf220cef301d5ef6531eea92b1f28628da4120955",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Theory of Graphs, Proceedings of the Tihany Colloquium (1968), printed p. 361, Problem 2, first paragraph, general order-threshold question.",
-        "prior_credit": "W. G. Brown and H. A. Jung, 1969, Theorem 1 and its proof in Section 3.2, settle the threshold question for every nontrivial parameter. The chromatic number itself is a sharp threshold because the complete graph of that order is critical and has too few vertices. Their Lemma 2.6 gives the five-chromatic case directly."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $k\\ge 2$, does there exist a threshold $n_0(k)$ such that every $(3k-1)$-chromatic critical graph $G$ with $|V(G)|>n_0(k)$ contains $k$ pairwise vertex-disjoint odd cycles?",
@@ -35,7 +23,43 @@
           "title": "Erdős 关于大阶色临界图中顶点不交奇圈的问题",
           "value": "形式化 Erdős 的阈值提问，精确表达色临界性与顶点不交奇圈族之间的关系。目标覆盖原问的全部非平凡参数，也包含五色情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At k = 2 the exact color count is five. At order 3k−1, the complete graph shows that a smaller cutoff fails. The trivial k = 1 extension has witness 2, since K₂ is the only 2-critical graph.",
+        "correspondence": {
+          "conclusion": "There are k simple odd cycles in G with pairwise disjoint sets of vertices, represented by a family indexed by Fin k.",
+          "correspondence": "Graph relabeling preserves colorings, proper subgraphs and cycle packings. Set membership in the support of a walk identifies the vertices of the cycle.",
+          "definitions": "Finite simple graphs are represented on Fin n. Criticality is the chromatic drop on each proper subgraph. An odd cycle is a simple closed cycle with odd length.",
+          "hypotheses": "For each k ≥ 2, choose one natural threshold before quantifying over n and G. Assume n₀ < n, exact chromatic number 3k−1, and color criticality.",
+          "reviewer": "site-review-EXxD5D7E42v7XkmoSNZhx-JMqY6n_rn8l9HgBHIYXbw",
+          "scope": "The first-paragraph question and its k = 2 instance form this target. The following paragraphs introduce Lovász’s separate chromatic bipartition conjecture for graphs whose chromatic number exceeds their clique number.",
+          "source_statement": "Paul Erdős, Theory of Graphs (1968), printed p. 361, Problem 2, first paragraph. The sentence beginning “Perhaps every” asks for a strict order threshold for (3k−1)-chromatic critical graphs, followed by the five-chromatic instance."
+        },
+        "dependencies": "In Theorem 1 (1969, p. 129, proof in §3.2, pp. 131–132), Brown and Jung take $t(G)$ equal to the clique number and $c(G)$ equal to the maximum number of pairwise vertex-disjoint odd circuits. For $\\chi(G)>t(G)$ and $\\chi(G)>4$, they prove $c(G)\\ge\\left\\lfloor(\\chi(G)+2)/3\\right\\rfloor$. Set $n_0(k)=3k-1$. A clique of order $3k-1$ would be a proper subgraph with the same chromatic number, since $|V(G)|>3k-1$. Criticality rules it out. Then $\\chi(G)=3k-1\\ge5$ and $\\left\\lfloor(3k+1)/3\\right\\rfloor=k$. This gives the required packing for every $k\\ge2$. The complete graph $K_{3k-1}$ is critical and has fewer than $3k$ vertices, so every smaller threshold fails. Lemma 2.6 (p. 130) gives the five-chromatic case directly under $t(G)<5$.",
+        "domains": "The source’s nontrivial integer parameters use k : ℕ with k ≥ 2. Orders and thresholds are natural numbers. The chromatic number of the finite simple graph is compared to the natural value 3k−1 in ℕ∞.",
+        "evidence": {
+          "audit_sha256": "036204b17f4f4fa8b6894020119f584b9d3f600cba5875fffcdd660aea872204",
+          "owner_pull_request": 1,
+          "proposal_sha256": "68fd13da84ef77ddc47aab139d46f4ce7b146a409a03e5a9c39b8dcd9de3c1de"
+        },
+        "nonvacuity": "For r = 3k−1, joins of K_{r−3} with odd cycles of length at least five have unbounded order and chromatic number r. Deletion inside a factor allows one fewer color there. Deleting a cross edge allows the two endpoints to share a color while the remaining vertices use disjoint palettes with one fewer color per factor.",
+        "preparer": "site-publication-6692efecea8d0c9d630e2fb024ce91c30b75893f",
+        "reviewer": "site-review-EXxD5D7E42v7XkmoSNZhx-JMqY6n_rn8l9HgBHIYXbw",
+        "source_sha256": "5f89581d46a32d9c5d4b84bdf220cef301d5ef6531eea92b1f28628da4120955",
+        "target_digest": "8337ab7930345d311cb493cc909ccb6ab4cb6c16732fa22e9e2a4f4b95b01367"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Theory of Graphs, Proceedings of the Tihany Colloquium (1968), printed p. 361, Problem 2, first paragraph, general order-threshold question.",
+        "path": "README.md",
+        "prior_credit": "W. G. Brown and H. A. Jung, 1969, Theorem 1 and its proof in Section 3.2, settle the threshold question for every nontrivial parameter. The chromatic number itself is a sharp threshold because the complete graph of that order is critical and has too few vertices. Their Lemma 2.6 gives the five-chromatic case directly.",
+        "revision": "6692efecea8d0c9d630e2fb024ce91c30b75893f",
+        "sha256": "5f89581d46a32d9c5d4b84bdf220cef301d5ef6531eea92b1f28628da4120955"
+      },
+      "state": "ready",
+      "target_digest": "8337ab7930345d311cb493cc909ccb6ab4cb6c16732fa22e9e2a4f4b95b01367"
     }
   }
 }
