@@ -1,3 +1,19 @@
+# Erdős’s question on disjoint odd cycles in large chromatically critical graphs
+
+## Original statement
+
+For every integer $k\ge 2$, does there exist a threshold $n_0(k)$ such that every $(3k-1)$-chromatic critical graph $G$ with $|V(G)|>n_0(k)$ contains $k$ pairwise vertex-disjoint odd cycles?
+
+## Source or original work
+
+Paul Erdős, Problem 2, first paragraph, printed p. 361 in Theory of Graphs, Proceedings of the Tihany Colloquium (1968).
+
+## Definitions and assumptions
+
+All graphs are finite and simple. The threshold $n_0(k)$ is a nonnegative integer. An $r$-chromatic critical graph has $\chi(G)=r$ and every proper subgraph $H\subsetneq G$ satisfies $\chi(H)<r$. A proper subgraph may omit vertices or edges. Each odd cycle is simple and has odd length. The cycles have pairwise disjoint vertex sets.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
